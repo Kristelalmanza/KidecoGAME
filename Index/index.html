@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KidEco</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #b0d8e0;
+      display: flex; align-items: center; justify-content: center;
+      min-height: 100vh;
+      font-family: Arial Rounded MT Bold, Arial, sans-serif;
+    }
+    .screen {
+      width: 360px; min-height: 680px; border-radius: 32px;
+      background: linear-gradient(180deg, #a8dde0 0%, #b8e8d8 35%, #7ecba1 60%, #5db87a 75%);
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: flex-end;
+      padding-bottom: 60px;
+    }
+
+    .objetos {
+  position: absolute;
+  bottom: 250px;
+  width: 100%;
+  z-index: 2;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+}
+.objeto img {
+  width: 150px;
+}
+.flotar-1 {
+  animation: flotar1 3s ease-in-out infinite;
+}
+.flotar-2 {
+  animation: flotar2 3.5s ease-in-out infinite;
+}
+@keyframes flotar1 {
+  0%,100% { transform: translateY(0px); }
+  50%      { transform: translateY(-18px); }
+}
+@keyframes flotar2 {
+  0%,100% { transform: translateY(-10px); }
+  50%      { transform: translateY(8px); }
+}
+
+    .cloud { position: absolute; }
+    .c1 { top: 10px; left: -20px; opacity: 0.5; }
+
+.waves-wrap {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 500%;
+  z-index: 3;
+}
+.wave-svg { position: absolute; bottom: 0; left: 0; width: 500%; height: 500px; }
+.wave1 { animation: w1 4s linear infinite; z-index: 3; }
+.wave2 { animation: w2 6s linear infinite; opacity: 0.75; z-index: 4; }
+.wave3 { animation: w3 8s linear infinite; opacity: 0.3; z-index: 5; }
+@keyframes w1 { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+@keyframes w2 { 0%{transform:translateX(-50%)} 100%{transform:translateX(0)} }
+@keyframes w3 { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+    .globe-wrap { position: relative; display: flex; flex-direction: column; align-items: center; margin-bottom: 32px; z-index: 10; }
+    .robot { position: absolute; top: 120px; left: 200px; transform: translateX(-50%); z-index: 10; }
+    .globe {
+      width: 220px; height: 220px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #2d8a4e, #1a5c32 60%, #0f3d22);
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+      box-shadow: inset -8px -8px 20px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.2);
+      overflow: hidden;
+    }
+    
+    .play-btn {
+      background: linear-gradient(180deg, #f5d020 0%, #f0a500 100%);
+      border: 3px solid #c87800; border-radius: 50px;
+      padding: 16px 72px; font-size: 28px; font-weight: 900;
+      color: #5c3400; letter-spacing: 3px; cursor: pointer;
+      text-transform: uppercase;
+      box-shadow: 0 6px 0 #a05e00, 0 10px 20px rgba(0,0,0,0.2);
+      transition: transform 0.1s, box-shadow 0.1s;
+      position: absolute; top: 500px; left: 50%; transform: translateX(-50%); z-index: 100;
+      font-family: Arial Rounded MT Bold, Arial, sans-serif;
+    }
+    .play-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #a05e00; }
+    .logo { position: absolute; top: 250px; left: 5px; z-index: 10; }
+  </style>
+</head>
+<body>
+  <div class="screen">
+    <div class="c1 cloud">
+      <img src="/resources/Cloud1.png" alt="cloud">
+    </div>
+
+    <div class="waves-wrap">
+      <div class="waves-wrap">
+  <svg class="wave-svg" viewBox="0 0 1600 320" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path class="wave1" d="M0,120 C200,40 400,180 800,110 C1200,40 1400,160 1600,110 C1800,40 2000,160 2400,110 C2800,40 3000,160 3200,110 L3200,320 L0,320 Z" fill="#2aafd4"/>
+  </svg>
+  <svg class="wave-svg" viewBox="0 0 1600 280" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path class="wave2" d="M0,100 C250,30 450,160 800,90 C1150,30 1350,150 1600,90 C1850,30 2050,150 2400,90 C2750,30 2950,150 3200,90 L3200,280 L0,280 Z" fill="#4dc888"/>
+  </svg>
+  <svg class="wave-svg" viewBox="0 0 1600 240" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path class="wave3" d="M0,80 C200,20 400,140 800,70 C1200,20 1400,130 1600,70 C1800,20 2000,130 2400,70 C2800,20 3000,130 3200,70 L3200,240 L0,240 Z" fill="#9ae0f0"/>
+  </svg>
+</div>
+    </div>
+
+    <div class="hills">
+      <div class="hill hill1"></div>
+      <div class="hill hill2"></div>
+      <div class="hill hill3"></div>
+    </div>
+    <div class="robot">
+      <img src="/resources/robot1.png" alt="robot_logo">
+      </div>
+      <div class="logo">
+       <img src="../resources/logo.png" alt="">
+    </div>
+    <div class="objetos">
+  <div class="objeto flotar-1">
+    <img src="/resources/botella.png" alt="botella">
+  </div>
+  <div class="objeto flotar-2">
+    <img src="/resources/balde.png" alt="balde">
+  </div>
+</div>
+    <button class="play-btn" onclick="window.location.href='login.html'">PLAY</button>
+    
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>KidEco</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#4CAF50;--green-dark:#2E7D32;--green-mid:#388E3C;
+  --yellow:#F9D923;--yellow-dark:#E6B800;--yellow-light:#FFF8DC;
+  --sky:#B8DFF0;--sky-dark:#8EC5DC;--sky-mid:#A8D5E8;
+  --white:#fff;--text:#1a2a1a;--text-mid:#3a5a3a;--text-light:#6a8a6a;
+  --ocean:#1565C0;--forest:#33691E;--arctic:#0288D1;
+  --red:#E53935;--gold:#FFB300;
+  --radius-lg:24px;--radius-md:16px;--radius-sm:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;}
+html,body{
+  width:100%;height:100%;
+  background:#1a1a2e;
+  font-family:'Nunito',sans-serif;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+
+/* ── PHONE SHELL ── */
+.phone-shell{
+  width:390px;
+  height:844px;
+  border-radius:54px;
+  background:transparent;
+  position:relative;
+  flex-shrink:0;
+  overflow:hidden;
+}
+/* notch */
+.phone-shell::before{display:none;}
+/* side buttons */
+.phone-shell::after{display:none;}
+
+/* Scale down for small screens */
+@media(max-height:900px){
+  .phone-shell{
+    transform:scale(0.88);
+    transform-origin:center center;
+  }
+}
+@media(max-height:780px){
+  .phone-shell{
+    transform:scale(0.76);
+  }
+}
+@media(max-width:500px){
+  .phone-shell{
+    width:100vw;height:100dvh;
+    border-radius:0;
+    box-shadow:none;
+  }
+  .phone-shell::before{display:none;}
+}
+
+#app{
+  width:100%;height:100%;
+  display:flex;flex-direction:column;
+  overflow:hidden;position:relative;
+  border-radius:52px;
+}
+.screen{display:none;flex-direction:column;flex:1;overflow:hidden;position:absolute;inset:0;}
+.screen.active{display:flex;}
+
+
+/* ─── HEADER ─── */
+.app-header{
+  background:var(--green);padding:10px 16px;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-shrink:0;
+  box-shadow:0 3px 0 var(--green-dark);
+  z-index:10;
+}
+.logo-badge{
+  width:52px;height:52px;border-radius:50%;
+  background:linear-gradient(135deg,#1a5c8a,#0d3a5c);
+  border:3px solid #0a2a42;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 3px 8px rgba(0,0,0,0.3);
+  overflow:hidden;
+}
+.logo-badge img{
+  width: 80px;
+  height: auto;
+  object-fit:contain;
+  display:block;
+  position: absolute;top:40px;left: 33px;transform:translate(-50%, -50%);
+}
+.logo-inner{text-align:center;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.logo-kid{font-family:'Baloo 2',cursive;font-size:16px;font-weight:800;color:#F9D923;}
+.logo-eco{font-family:'Baloo 2',cursive;font-size:14px;font-weight:800;color:#4FC3F7;}
+.header-right{display:flex;align-items:center;gap:8px;}
+.star-pill{
+  background:rgba(255,255,255,0.25);border-radius:20px;
+  padding:5px 12px;display:flex;align-items:center;gap:5px;
+}
+.star-pill span{color:white;font-size:15px;font-weight:800;}
+
+/* ─── NAVBAR ─── */
+.navbar{
+  background:var(--yellow);
+  display:flex;justify-content:space-around;align-items:center;
+  padding:8px 0 12px;flex-shrink:0;
+  border-top:3px solid var(--yellow-dark);
+  z-index:10;
+}
+.nav-btn{
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  background:none;border:none;cursor:pointer;padding:4px 14px;
+  border-radius:14px;transition:background 0.12s;
+}
+.nav-btn:active,.nav-btn.active{background:rgba(0,0,0,0.1);}
+.nb-icon{font-size:26px;}
+.nb-label{font-size:9px;font-weight:800;color:var(--green-dark);}
+.nav-btn.active .nb-label{color:#000;}
+
+/* ─── HOME ─── */
+#s-home{background:var(--sky);}
+.home-body{flex:1;overflow-y:auto;padding:20px 18px 16px;}
+.home-body::-webkit-scrollbar{display:none;}
+.eco-stagger{display:flex;flex-direction:column;gap:20px;}
+.eco-row{display:flex;}
+.eco-row.left{justify-content:flex-start;}
+.eco-row.right{justify-content:flex-end;}
+.eco-card{
+  width:62%;border-radius:var(--radius-lg);
+  overflow:hidden;position:relative;
+  cursor:pointer;
+  box-shadow:0 6px 0 rgba(0,0,0,0.2),0 8px 20px rgba(0,0,0,0.15);
+  border:4px solid rgba(255,255,255,0.7);
+  transition:transform 0.15s;
+}
+.eco-card:active{transform:scale(0.96);}
+.eco-card-img{
+  width:100%;aspect-ratio:1;object-fit:cover;display:block;
+}
+.eco-card-inner{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:8px;
+}
+.eco-card-bg{
+  width:100%;height:100%;border-radius:var(--radius-md);
+  display:flex;align-items:center;justify-content:center;
+  font-size:90px;
+}
+.eco-label{
+  position:absolute;bottom:0;left:0;right:0;
+  background:linear-gradient(transparent,rgba(0,0,0,0.65));
+  padding:24px 12px 10px;
+  font-family:'Baloo 2',cursive;font-size:18px;font-weight:800;
+  color:white;text-shadow:0 2px 4px rgba(0,0,0,0.5);
+}
+.eco-progress{
+  position:absolute;top:10px;right:10px;
+  background:rgba(0,0,0,0.5);border-radius:12px;
+  padding:3px 10px;font-size:11px;font-weight:800;color:white;
+}
+
+/* ─── LEVEL PATH ─── */
+#s-levels{background:var(--sky);}
+.levels-header{
+  background:var(--green);padding:12px 16px;
+  display:flex;align-items:center;gap:10px;
+  box-shadow:0 3px 0 var(--green-dark);flex-shrink:0;
+}
+.levels-header .back-btn{
+  width:36px;height:36px;border-radius:10px;
+  background:rgba(255,255,255,0.25);border:none;cursor:pointer;
+  font-size:18px;display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.levels-header-title{color:white;font-family:'Baloo 2',cursive;font-size:20px;flex:1;}
+.levels-body{
+  flex:1;overflow-y:auto;
+  padding:20px 20px 40px;
+  background:linear-gradient(180deg,var(--sky) 0%,var(--sky-mid) 100%);
+}
+.levels-body::-webkit-scrollbar{display:none;}
+
+/* PATH */
+.path-container{position:relative;display:flex;flex-direction:column;align-items:center;gap:0;padding:10px 0;}
+.path-segment{
+  position:relative;display:flex;flex-direction:column;align-items:center;
+  width:100%;
+}
+.path-node{
+  position:relative;z-index:2;
+  width:90px;height:90px;border-radius:50%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  cursor:pointer;transition:transform 0.15s;
+  box-shadow:0 6px 0 rgba(0,0,0,0.25),0 8px 16px rgba(0,0,0,0.15);
+  border:5px solid rgba(255,255,255,0.8);
+}
+.path-node:active{transform:scale(0.93);}
+.path-node.unlocked{background:linear-gradient(180deg,#66BB6A,#388E3C);}
+.path-node.current{
+  background:linear-gradient(180deg,#FFD740,#F9A900);
+  animation:nodePulse 1.5s ease-in-out infinite;
+}
+@keyframes nodePulse{0%,100%{box-shadow:0 6px 0 rgba(0,0,0,0.25),0 0 0 0 rgba(249,169,0,0.4);}50%{box-shadow:0 6px 0 rgba(0,0,0,0.25),0 0 0 14px rgba(249,169,0,0);}}
+.path-node.locked{background:linear-gradient(180deg,#B0BEC5,#78909C);}
+.path-node-emoji{font-size:34px;}
+.path-node-num{font-size:10px;font-weight:900;color:white;text-shadow:0 1px 3px rgba(0,0,0,0.4);}
+.path-node-stars{font-size:12px;letter-spacing:1px;}
+.path-connector{
+  width:12px;height:50px;
+  background:repeating-linear-gradient(180deg,#A5D6A7 0px,#A5D6A7 14px,transparent 14px,transparent 22px);
+  border-radius:4px;position:relative;z-index:1;
+  margin:-2px 0;
+}
+.path-connector.left{margin-left:-100px;}
+.path-connector.right{margin-left:100px;}
+.path-label{
+  font-family:'Baloo 2',cursive;font-size:13px;font-weight:700;
+  color:var(--text-mid);margin-top:4px;text-align:center;
+}
+.eco-section-title{
+  text-align:center;margin-bottom:16px;
+  font-family:'Baloo 2',cursive;font-size:22px;color:var(--green-dark);
+  text-shadow:0 2px 0 rgba(0,0,0,0.1);
+}
+.eco-section-divider{
+  display:flex;align-items:center;gap:10px;margin:20px 0 16px;
+}
+.eco-section-divider hr{flex:1;border:none;border-top:3px dashed var(--sky-dark);}
+.eco-section-divider span{font-family:'Baloo 2',cursive;font-size:14px;color:var(--text-mid);white-space:nowrap;}
+
+/* ─── LEVEL MODAL ─── */
+.modal-overlay{
+  display:none;position:absolute;inset:0;
+  background:rgba(0,0,0,0.6);z-index:200;
+  align-items:flex-end;justify-content:center;
+}
+.modal-overlay.open{display:flex;}
+.modal-card{
+  background:white;border-radius:28px 28px 0 0;
+  width:100%;max-height:80vh;overflow-y:auto;
+  padding:20px 20px 36px;
+  animation:slideUp 0.3s ease;
+}
+@keyframes slideUp{from{transform:translateY(100%);}to{transform:translateY(0);}}
+.modal-handle{width:44px;height:5px;background:#ddd;border-radius:3px;margin:0 auto 18px;}
+.modal-eco-banner{
+  width:100%;height:130px;border-radius:16px;
+  object-fit:cover;display:block;margin-bottom:14px;
+  border:3px solid #eee;
+}
+.modal-animal-big{font-size:72px;text-align:center;display:block;margin:0 0 8px;}
+.modal-title{font-family:'Baloo 2',cursive;font-size:22px;color:var(--text);text-align:center;}
+.modal-level-badge{
+  display:inline-block;background:var(--yellow);color:#5d3200;
+  font-size:12px;font-weight:800;padding:4px 14px;border-radius:20px;
+  margin:6px auto;display:block;width:fit-content;
+}
+.modal-desc{font-size:14px;color:#555;line-height:1.65;margin:12px 0;}
+.modal-mission{
+  background:linear-gradient(135deg,#E8F5E9,#C8E6C9);
+  border-radius:14px;padding:14px 16px;margin-bottom:14px;
+  border-left:4px solid var(--green);
+}
+.modal-mission h4{font-size:13px;font-weight:800;color:var(--green-dark);margin-bottom:6px;}
+.modal-mission p{font-size:13px;color:#555;line-height:1.5;}
+.modal-plastic{
+  background:linear-gradient(135deg,#FFEBEE,#FFCDD2);
+  border-radius:14px;padding:14px 16px;margin-bottom:14px;
+  border-left:4px solid #E53935;
+}
+.modal-plastic h4{font-size:13px;font-weight:800;color:#C62828;margin-bottom:6px;}
+.modal-plastic p{font-size:13px;color:#C62828;line-height:1.5;}
+.modal-reward{
+  display:flex;align-items:center;gap:12px;
+  background:#FFF8E1;border-radius:14px;padding:12px 14px;margin-bottom:16px;
+}
+.modal-reward .reward-animal{font-size:40px;}
+.modal-reward-text h4{font-size:13px;font-weight:800;color:var(--gold);margin-bottom:3px;}
+.modal-reward-text p{font-size:12px;color:#888;}
+.modal-quiz-container{margin-top:4px;}
+.quiz-q{font-family:'Baloo 2',cursive;font-size:18px;color:var(--text);margin-bottom:6px;}
+.quiz-sub{font-size:13px;color:#888;margin-bottom:14px;}
+.quiz-opts{display:flex;flex-direction:column;gap:10px;}
+.qopt{
+  background:#F5F5F5;border:2px solid #E0E0E0;border-radius:14px;
+  padding:13px 16px;font-size:14px;font-weight:700;color:var(--text);
+  cursor:pointer;text-align:left;transition:all 0.15s;
+}
+.qopt:active{transform:scale(0.98);}
+.qopt.correct{background:#E8F5E9;border-color:#4CAF50;color:#2E7D32;}
+.qopt.wrong{background:#FFEBEE;border-color:#F44336;color:#C62828;}
+.quiz-result-box{
+  display:none;background:white;border-radius:16px;
+  padding:16px;text-align:center;margin-top:14px;
+  border:2px solid #E0E0E0;
+}
+.quiz-result-box.show{display:block;}
+.qr-icon{font-size:44px;display:block;margin-bottom:6px;}
+.qr-title{font-family:'Baloo 2',cursive;font-size:18px;color:var(--text);}
+.qr-desc{font-size:13px;color:#888;margin-top:4px;line-height:1.5;}
+.start-btn{
+  width:100%;background:linear-gradient(180deg,var(--green),var(--green-dark));
+  color:white;border:none;border-radius:16px;padding:15px;
+  font-family:'Baloo 2',cursive;font-size:18px;font-weight:700;
+  cursor:pointer;margin-top:14px;
+  box-shadow:0 4px 0 var(--green-dark),0 6px 12px rgba(0,0,0,0.2);
+  transition:transform 0.1s,box-shadow 0.1s;
+}
+.start-btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--green-dark);}
+.start-btn.yellow{background:linear-gradient(180deg,#FFD740,#F9A900);color:#5d3200;box-shadow:0 4px 0 #C47800;}
+
+/* ─── SANCTUARY ─── */
+#s-sanctuary{background:var(--sky);}
+.sanc-body{flex:1;overflow-y:auto;padding:16px 16px 20px;}
+.sanc-body::-webkit-scrollbar{display:none;}
+.sanc-user{
+  background:linear-gradient(135deg,var(--yellow),var(--yellow-dark));
+  border-radius:20px;padding:16px;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  margin-bottom:16px;
+  box-shadow:0 4px 0 rgba(0,0,0,0.15);
+}
+.sanc-avatar{
+  width:80px;height:80px;border-radius:50%;
+  background:linear-gradient(135deg,#1a5c2a,#0d3a1a);
+  border:4px solid white;
+  display:flex;align-items:center;justify-content:center;
+  font-size:48px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.25);
+}
+.sanc-username{font-family:'Baloo 2',cursive;font-size:18px;color:var(--text);margin-top:2px;}
+.sanc-edit{font-size:16px;color:#888;vertical-align:middle;margin-left:4px;cursor:pointer;}
+.sanc-animals-shelf{
+  background:linear-gradient(180deg,#F9D923,#E6B800);
+  border-radius:20px 20px 0 0;padding:16px 12px;
+  min-height:140px;
+  box-shadow:0 -2px 0 rgba(0,0,0,0.1);
+  position:relative;
+}
+.shelf-label{font-family:'Baloo 2',cursive;font-size:14px;color:var(--green-dark);margin-bottom:10px;}
+.shelf-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;}
+.shelf-row::-webkit-scrollbar{display:none;}
+.shelf-animal{
+  min-width:80px;height:90px;border-radius:16px;
+  background:var(--green-dark);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:2px;cursor:pointer;transition:transform 0.12s;
+  border:3px solid rgba(255,255,255,0.3);
+  flex-shrink:0;
+}
+.shelf-animal:active{transform:scale(0.94);}
+.shelf-animal .sa-emoji{font-size:38px;}
+.shelf-animal .sa-name{font-size:9px;font-weight:800;color:rgba(255,255,255,0.85);}
+.shelf-animal.locked{background:#78909C;filter:grayscale(1);opacity:0.5;}
+.shelf-all{
+  display:flex;flex-wrap:wrap;gap:10px;
+  padding:14px;
+  background:white;border-radius:0 0 16px 16px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.1);
+  margin-bottom:16px;
+}
+.all-animal{
+  width:calc(33.33% - 8px);border-radius:14px;
+  background:linear-gradient(135deg,#E8F5E9,#C8E6C9);
+  padding:10px 6px;text-align:center;
+  cursor:pointer;transition:transform 0.12s;
+  border:2px solid transparent;
+}
+.all-animal.unlocked{border-color:var(--gold);}
+.all-animal.locked{filter:grayscale(1);opacity:0.45;}
+.all-animal:active{transform:scale(0.94);}
+.all-animal .aa-emoji{font-size:34px;display:block;margin-bottom:3px;}
+.all-animal .aa-name{font-size:10px;font-weight:800;color:var(--text-mid);}
+.all-animal .aa-eco{font-size:9px;color:var(--text-light);margin-top:1px;}
+
+/* ─── ACCOUNT ─── */
+#s-account{background:var(--sky);}
+.account-top{
+  background:linear-gradient(180deg,var(--sky),var(--sky-dark));
+  padding:20px 16px 0;flex-shrink:0;
+}
+.acct-logo{width:60px;height:60px;border-radius:50%;background:transparent;display:flex;align-items:center;justify-content:center;margin-bottom:12px;}
+.acct-logo .logo-inner{transform:scale(0.9);display:flex;align-items:center;justify-content:center;width:100%;height:100%;}
+.acct-logo img{width:100px;height:auto;object-fit:contain;display:block;}
+.acct-user-row{display:flex;flex-direction:column;align-items:center;padding-bottom:0;}
+.acct-avatar-big{
+  width:90px;height:90px;border-radius:50%;
+  background:linear-gradient(135deg,#1a5c2a,#0d3a1a);
+  display:flex;align-items:center;justify-content:center;
+  font-size:54px;border:5px solid white;
+  box-shadow:0 4px 16px rgba(0,0,0,0.2);
+  margin-bottom:8px;
+}
+.acct-name{font-family:'Baloo 2',cursive;font-size:22px;font-weight:800;color:var(--text);}
+.acct-name-edit{font-size:18px;color:#888;cursor:pointer;margin-left:4px;}
+.acct-cards{
+  display:flex;gap:8px;padding:14px 0 0;
+  overflow-x:auto;
+}
+.acct-cards::-webkit-scrollbar{display:none;}
+.acct-stat{
+  min-width:70px;background:white;border-radius:14px;padding:10px;
+  text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.08);flex-shrink:0;
+}
+.acct-stat .as-num{font-size:22px;font-weight:900;color:var(--green-dark);}
+.acct-stat .as-lbl{font-size:9px;font-weight:700;color:var(--text-light);margin-top:2px;}
+.acct-body{flex:1;overflow-y:auto;padding:0 16px 20px;background:var(--sky);}
+.acct-body::-webkit-scrollbar{display:none;}
+
+/* shelf animals in account — scrollable row */
+.acct-shelf-wrap{
+  background:linear-gradient(135deg,var(--yellow),var(--yellow-dark));
+  border-radius:16px;padding:12px;margin:12px 0;
+  box-shadow:0 3px 0 rgba(0,0,0,0.15);
+}
+.acct-shelf-title{font-family:'Baloo 2',cursive;font-size:14px;color:var(--green-dark);margin-bottom:8px;}
+.acct-shelf-row{display:flex;gap:8px;overflow-x:auto;}
+.acct-shelf-row::-webkit-scrollbar{display:none;}
+.acct-shelf-tile{
+  min-width:72px;height:80px;border-radius:14px;
+  background:var(--green-dark);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:2px;flex-shrink:0;
+  border:3px solid rgba(255,255,255,0.3);
+}
+.acct-shelf-tile .ast-emoji{font-size:34px;}
+.acct-shelf-tile .ast-name{font-size:9px;font-weight:800;color:rgba(255,255,255,0.8);}
+.acct-shelf-tile.locked{background:#90A4AE;filter:grayscale(1);opacity:0.5;}
+
+/* ─── SETTINGS ─── */
+#s-settings{background:var(--sky);}
+.settings-top{
+  background:linear-gradient(180deg,var(--yellow),var(--yellow-dark));
+  padding:20px 0 24px;flex-shrink:0;
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  border-radius:0 0 32px 32px;
+  box-shadow:0 4px 0 var(--yellow-dark);
+}
+.settings-top .st-avatar{
+  width:80px;height:80px;border-radius:50%;
+  background:linear-gradient(135deg,#1a5c2a,#0d3a1a);
+  border:4px solid white;
+  display:flex;align-items:center;justify-content:center;
+  font-size:48px;box-shadow:0 4px 12px rgba(0,0,0,0.25);
+}
+.settings-top .st-name{font-family:'Baloo 2',cursive;font-size:16px;font-weight:800;color:var(--text);}
+.settings-body{flex:1;overflow-y:auto;padding:20px 16px 20px;}
+.settings-body::-webkit-scrollbar{display:none;}
+.settings-btn{
+  width:100%;background:var(--sky-dark);
+  border:none;border-radius:50px;
+  padding:14px 20px;margin-bottom:12px;
+  font-family:'Baloo 2',cursive;font-size:18px;font-weight:800;
+  color:var(--text);cursor:pointer;
+  box-shadow:0 3px 0 rgba(0,0,0,0.12);
+  transition:transform 0.1s,box-shadow 0.1s;
+  text-align:center;
+}
+.settings-btn:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,0.12);}
+
+/* ─── TOAST ─── */
+.toast{
+  position:absolute;top:80px;left:50%;transform:translateX(-50%) translateY(-20px);
+  background:var(--green-dark);color:white;border-radius:24px;
+  padding:10px 22px;font-size:14px;font-weight:800;
+  opacity:0;transition:opacity 0.3s,transform 0.3s;
+  z-index:300;white-space:nowrap;pointer-events:none;
+  box-shadow:0 4px 16px rgba(0,0,0,0.3);
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* ─── CELEBRATION ─── */
+.celebration{
+  display:none;position:absolute;inset:0;z-index:400;
+  background:rgba(0,0,0,0.7);
+  align-items:center;justify-content:center;flex-direction:column;
+}
+.celebration.show{display:flex;}
+.celeb-card{
+  background:white;border-radius:28px;padding:32px 28px;
+  text-align:center;max-width:300px;width:90%;
+  animation:popIn 0.4s cubic-bezier(0.34,1.56,0.64,1);
+}
+@keyframes popIn{from{transform:scale(0.5);opacity:0;}to{transform:scale(1);opacity:1;}}
+.celeb-animal{font-size:80px;display:block;margin-bottom:10px;}
+.celeb-title{font-family:'Baloo 2',cursive;font-size:26px;color:var(--green-dark);}
+.celeb-sub{font-size:14px;color:#888;margin:8px 0 16px;line-height:1.5;}
+.celeb-stars{font-size:28px;letter-spacing:4px;margin-bottom:16px;}
+.celeb-btn{
+  width:100%;background:linear-gradient(180deg,var(--yellow),var(--yellow-dark));
+  border:none;border-radius:16px;padding:14px;
+  font-family:'Baloo 2',cursive;font-size:18px;font-weight:700;
+  color:#5d3200;cursor:pointer;
+}
+.confetti-piece{
+  position:absolute;width:10px;height:10px;border-radius:2px;
+  animation:confettiFall 1.5s ease-in forwards;
+  pointer-events:none;z-index:500;
+}
+@keyframes confettiFall{
+  0%{transform:translateY(-20px) rotate(0deg);opacity:1;}
+  100%{transform:translateY(100vh) rotate(720deg);opacity:0;}
+}
+</style>
+</head>
+<body>
+<div class="phone-shell">
+<div id="app">
+
+
+<!-- HOME -->
+<div id="s-home" class="screen active">
+  <div class="app-header">
+    <div class="logo-badge">
+      <div class="logo-inner">
+        <img src="/resources/logo.png" alt="KidEco logo">
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="star-pill">⭐ <span id="star-count">0</span></div>
+    </div>
+  </div>
+  <div class="home-body">
+    <div class="eco-stagger">
+      <div style="text-align:center;margin-bottom:4px;">
+        <span style="font-family:'Baloo 2',cursive;font-size:20px;color:var(--green-dark);">¡Elige tu ecosistema! 🌍</span>
+      </div>
+      <div class="eco-row left">
+        <div class="eco-card" onclick="openLevels('ocean')">
+          <div class="eco-card-bg" style="background:linear-gradient(135deg,#0d47a1,#1976d2,#42a5f5);"><img src="/resources/Oceano.png" alt=""></div>
+          <div class="eco-label">
+          </div>
+          <div class="eco-progress" id="prog-ocean">0/3</div>
+        </div>
+      </div>
+      <div class="eco-row right">
+        <div class="eco-card" onclick="openLevels('forest')">
+          <div class="eco-card-bg" style="background:linear-gradient(135deg,#1b5e20,#2e7d32,#66bb6a);"><img src="/resources/Jungla.png" alt=""></div>
+          <div class="eco-label"> </div>
+          <div class="eco-progress" id="prog-forest">0/3</div>
+        </div>
+      </div>
+      <div class="eco-row left">
+        <div class="eco-card" onclick="openLevels('arctic')">
+          <div class="eco-card-bg" style="background:linear-gradient(135deg,#01579b,#0288d1,#b3e5fc);"><img src="/resources/Artico.png" alt=""></div>
+          <div class="eco-label"></div>
+          <div class="eco-progress" id="prog-arctic">0/3</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <nav class="navbar">
+    <button class="nav-btn active" id="nav-home" onclick="showNav('home')"><span class="nb-icon"><img src="/resources/Homeb.png" alt=""></span><span class="nb-label">Inicio</span></button>
+    <button class="nav-btn" id="nav-sanctuary" onclick="showNav('sanctuary')"><span class="nb-icon"><img src="/resources/Santb.png" alt=""></span><span class="nb-label">Santuario</span></button>
+    <button class="nav-btn" id="nav-account" onclick="showNav('account')"><span class="nb-icon"><img src="/resources/Userb.png" alt=""></span><span class="nb-label">Cuenta</span></button>
+    <button class="nav-btn" id="nav-settings" onclick="showNav('settings')"><span class="nb-icon"><img src="/resources/confb.png" alt=""></span><span class="nb-label">Ajustes</span></button>
+  </nav>
+</div>
+
+<!-- LEVELS PATH -->
+<div id="s-levels" class="screen">
+  <div class="levels-header">
+    <button class="back-btn" onclick="goHome()">◀</button>
+    <span class="levels-header-title" id="levels-title">Océano</span>
+    <div class="star-pill" style="background:rgba(255,255,255,0.25);">⭐ <span id="lv-stars">0</span></div>
+  </div>
+  <div class="levels-body" id="levels-body"></div>
+</div>
+
+<!-- SANCTUARY -->
+<div id="s-sanctuary" class="screen">
+  <div class="app-header">
+    <div class="logo-badge"><div class="logo-inner"><img src="/resources/logo.png" alt="KidEco logo"></div></div>
+    <div class="star-pill" style="background:rgba(255,255,255,0.25);">⭐ <span id="sanc-stars">0</span></div>
+  </div>
+  <div class="sanc-body">
+    <div class="sanc-user">
+      <div class="sanc-avatar">🧒</div>
+      <div style="font-family:'Baloo 2',cursive;font-size:16px;font-weight:800;color:var(--text);">
+        user name: <span id="sanc-username">USERKIDECO</span>
+      </div>
+    </div>
+    <div class="sanc-animals-shelf">
+      <div class="shelf-label">🏆 Mis animales descubiertos</div>
+      <div class="shelf-row" id="shelf-row"></div>
+    </div>
+    <div class="shelf-all" id="shelf-all"></div>
+  </div>
+  <nav class="navbar">
+   <button class="nav-btn" onclick="showNav('home')"><span class="nb-icon"><img src="/resources/Homeb.png" alt=""></span><span class="nb-label">Inicio</span></button>
+    <button class="nav-btn" onclick="showNav('sanctuary')"><span class="nb-icon"><img src="/resources/Santb.png" alt=""></span><span class="nb-label">Santuario</span></button>
+    <button class="nav-btn" onclick="showNav('account')"><span class="nb-icon"><img src="/resources/Userb.png" alt=""></span><span class="nb-label">Cuenta</span></button>
+    <button class="nav-btn active" onclick="showNav('settings')"><span class="nb-icon"><img src="/resources/confb.png" alt=""></span><span class="nb-label">Ajustes</span></button>
+  </nav>
+</div>
+
+<!-- ACCOUNT -->
+<div id="s-account" class="screen">
+  <div class="account-top">
+    <div style="display:flex;flex-direction:column;align-items:center;padding:0 16px 16px;">
+      <div class="acct-logo"><div class="logo-inner"><img src="/resources/logo.png" alt="KidEco logo"></div></div>
+      <div class="acct-avatar-big">🧒</div>
+      <div class="acct-name">user name: USERKIDECO <span class="acct-name-edit">✏️</span></div>
+      <div class="acct-cards">
+        <div class="acct-stat"><div class="as-num" id="acct-eco">0</div><div class="as-lbl">Ecosistemas</div></div>
+        <div class="acct-stat"><div class="as-num" id="acct-animals">0</div><div class="as-lbl">Animales</div></div>
+        <div class="acct-stat"><div class="as-num" id="acct-levels">0</div><div class="as-lbl">Niveles</div></div>
+        <div class="acct-stat"><div class="as-num" id="acct-stars">0</div><div class="as-lbl">⭐ Estrellas</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="acct-body">
+    <div class="acct-shelf-wrap">
+      <div class="acct-shelf-title">🐾 Mi Colección</div>
+      <div class="acct-shelf-row" id="acct-shelf"></div>
+    </div>
+  </div>
+  <nav class="navbar">
+     <button class="nav-btn" onclick="showNav('home')"><span class="nb-icon"><img src="/resources/Homeb.png" alt=""></span><span class="nb-label">Inicio</span></button>
+    <button class="nav-btn" onclick="showNav('sanctuary')"><span class="nb-icon"><img src="/resources/Santb.png" alt=""></span><span class="nb-label">Santuario</span></button>
+    <button class="nav-btn" onclick="showNav('account')"><span class="nb-icon"><img src="/resources/Userb.png" alt=""></span><span class="nb-label">Cuenta</span></button>
+    <button class="nav-btn active" onclick="showNav('settings')"><span class="nb-icon"><img src="/resources/confb.png" alt=""></span><span class="nb-label">Ajustes</span></button>
+  </nav>
+</div>
+
+<!-- SETTINGS -->
+<div id="s-settings" class="screen">
+  <div class="settings-top">
+    <div class="logo-badge">
+      <div class="logo-inner">
+        <img src="/resources/logo.png" alt="">
+      </div>
+    </div>
+    <div class="st-avatar">🧒</div>
+    <div class="st-name">USERNAME: USERKIDECO</div>
+  </div>
+  <div class="settings-body">
+    <button class="settings-btn">PRIVACIDAD</button>
+    <button class="settings-btn">IDIOMAS</button>
+    <button class="settings-btn">CLARO O OSCURO</button>
+    <button class="settings-btn" style="background:#FFCDD2;color:#B71C1C;" onclick="if(confirm('¿Reiniciar todo el progreso?'))resetGame()">REINICIAR JUEGO</button>
+  </div>
+  <nav class="navbar">
+    <button class="nav-btn" onclick="showNav('home')"><span class="nb-icon"><img src="/resources/Homeb.png" alt=""></span><span class="nb-label">Inicio</span></button>
+    <button class="nav-btn" onclick="showNav('sanctuary')"><span class="nb-icon"><img src="/resources/Santb.png" alt=""></span><span class="nb-label">Santuario</span></button>
+    <button class="nav-btn" onclick="showNav('account')"><span class="nb-icon"><img src="/resources/Userb.png" alt=""></span><span class="nb-label">Cuenta</span></button>
+    <button class="nav-btn active" onclick="showNav('settings')"><span class="nb-icon"><img src="/resources/confb.png" alt=""></span><span class="nb-label">Ajustes</span></button>
+  </nav>
+</div>
+
+<!-- LEVEL MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModalOutside(event)">
+  <div class="modal-card" id="modal-card">
+    <div class="modal-handle"></div>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<!-- CELEBRATION -->
+<div class="celebration" id="celebration">
+  <div class="celeb-card">
+    <span class="celeb-animal" id="celeb-animal"></span>
+    <div class="celeb-title" id="celeb-title"></div>
+    <div class="celeb-sub" id="celeb-sub"></div>
+    <div class="celeb-stars" id="celeb-stars"></div>
+    <button class="celeb-btn" onclick="closeCelebration()">¡Genial! 🎉</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ════════════════════════════════════════
+// DATA
+// ════════════════════════════════════════
+const ECOSYSTEMS = {
+  ocean: {
+    name:'', color:'#0d47a1', lightColor:'#E3F2FD',
+    levels:[
+      {
+        num:1, name:'El Arrecife de Coral',
+        animal:'🐠', animalName:'Pez Payaso', animalFull:'🐠',
+        desc:'El pez payaso vive en simbiosis con las anémonas de mar. Estas lo protegen con sus tentáculos venenosos, mientras el pez espanta a los peces que quieren comérselas. ¡Una amistad perfecta!',
+        plastic:'Los microplásticos dañan los arrecifes de coral, que son el hogar del pez payaso. Sin arrecifes, estas especies no pueden sobrevivir.',
+        mission:'Aprende sobre el pez payaso y responde correctamente la pregunta.',
+        reward:'🐠 ¡Pez Payaso desbloqueado para tu santuario!',
+        quiz:{
+          q:'¿Con qué animal vive en simbiosis el pez payaso?',
+          emoji:'🐠',
+          opts:['Con el tiburón','Con la anémona','Con la medusa','Con el pulpo'],
+          ans:1,
+          exp:'¡Correcto! El pez payaso y la anémona se ayudan mutuamente. ¡Es trabajo en equipo!'
+        }
+      },
+      {
+        num:2, name:'Las Profundidades',
+        animal:'🐢', animalName:'Tortuga Marina', animalFull:'🐢',
+        desc:'Las tortugas marinas llevan más de 100 millones de años en la Tierra. Recorren miles de kilómetros para volver a la misma playa donde nacieron a poner sus huevos. ¡Tienen GPS natural!',
+        plastic:'Las tortugas confunden las bolsas plásticas con medusas y las ingieren. El 52% de las tortugas del mundo han comido plástico. ¡Nunca abandones bolsas en la playa!',
+        mission:'Descubre el secreto de la tortuga marina y responde la pregunta.',
+        reward:'🐢 ¡Tortuga Marina desbloqueada para tu santuario!',
+        quiz:{
+          q:'¿Qué confunden las tortugas con medusas?',
+          emoji:'🐢',
+          opts:['Algas verdes','Bolsas plásticas','Cocos','Peces pequeños'],
+          ans:1,
+          exp:'¡Así es! Las bolsas plásticas parecen medusas. Por eso NUNCA debemos dejar plásticos en la playa.'
+        }
+      },
+      {
+        num:3, name:'El Abismo Marino',
+        animal:'🐬', animalName:'Delfín', animalFull:'🐬',
+        desc:'Los delfines son uno de los animales más inteligentes del planeta. Se comunican con sonidos y silbidos únicos — ¡cada delfín tiene su propio "nombre" en forma de silbido! Viven en grupos llamados manadas.',
+        plastic:'Los microplásticos se acumulan en el cuerpo de los delfines a través de los peces que comen. Esto debilita su sistema inmune y afecta su capacidad de tener crías.',
+        mission:'¡Conviértete en experto en delfines y completa el reto final!',
+        reward:'🐬 ¡Delfín desbloqueado para tu santuario!',
+        quiz:{
+          q:'¿Cómo se comunican los delfines entre sí?',
+          emoji:'🐬',
+          opts:['Con colores','Con sonidos y silbidos','Con movimientos de cola','Con luces'],
+          ans:1,
+          exp:'¡Exacto! Los delfines tienen silbidos únicos como nombres. ¡Son superinteligentes!'
+        }
+      }
+    ]
+  },
+  forest: {
+    name:'', color:'#1b5e20', lightColor:'#E8F5E9',
+    levels:[
+      {
+        num:1, name:'El Sotobosque',
+        animal:'🦊', animalName:'Zorro Rojo', animalFull:'🦊',
+        desc:'El zorro rojo es uno de los animales más adaptables del planeta. Puede vivir desde el Ártico hasta el desierto. Tiene un oído tan fino que puede escuchar ratones moviéndose bajo la nieve y saltar para atraparlos.',
+        plastic:'La lluvia de plástico deposita microplásticos en el suelo del bosque. Los zorros los ingieren al comer presas que los han acumulado.',
+        mission:'Aprende sobre el zorro rojo y demuestra lo que sabes.',
+        reward:'🦊 ¡Zorro Rojo desbloqueado para tu santuario!',
+        quiz:{
+          q:'¿En qué hábitats puede vivir el zorro rojo?',
+          emoji:'🦊',
+          opts:['Solo en bosques','Solo en ciudades','Desde el Ártico hasta el desierto','Solo en montañas'],
+          ans:2,
+          exp:'¡Increíble! El zorro rojo es el mamífero carnívoro más distribuido del mundo. ¡Se adapta a todo!'
+        }
+      },
+      {
+        num:2, name:'El Dosel del Bosque',
+        animal:'🦉', animalName:'Búho Real', animalFull:'🦉',
+        desc:'El búho real puede girar la cabeza hasta 270 grados. Sus ojos gigantes captan la mínima luz en la oscuridad. Sus plumas especiales le permiten volar en completo silencio. ¡Es el ninja del bosque!',
+        plastic:'Los búhos comen ratones que han comido semillas contaminadas con microplásticos. Las toxinas suben por la cadena alimentaria hasta el búho.',
+        mission:'Descubre los superpoderes del búho y supera el quiz.',
+        reward:'🦉 ¡Búho Real desbloqueado para tu santuario!',
+        quiz:{
+          q:'¿Cuántos grados puede girar la cabeza el búho?',
+          emoji:'🦉',
+          opts:['90 grados','180 grados','270 grados','360 grados'],
+          ans:2,
+          exp:'¡Correcto! 270 grados. Eso le permite ver casi todo a su alrededor sin mover el cuerpo. ¡Increíble!'
+        }
+      },
+      {
+        num:3, name:'El Corazón del Bosque',
+        animal:'🐻', animalName:'Oso Pardo', animalFull:'🐻',
+        desc:'El oso pardo hiberna hasta 7 meses sin comer ni beber. Su corazón late solo 8 veces por minuto durante el sueño. ¡Las madres dan a luz mientras duermen! Sus crías nacen del tamaño de una manzana.',
+        plastic:'Los ríos y quebradas del bosque están contaminados con microplásticos. Los osos beben esta agua y pescan peces que ya llevan plástico dentro.',
+        mission:'¡Conviértete en maestro del bosque! Responde sobre el oso.',
+        reward:'🐻 ¡Oso Pardo desbloqueado para tu santuario!',
+        quiz:{
+          q:'¿Cuánto tiempo puede hibernar el oso pardo?',
+          emoji:'🐻',
+          opts:['1 mes','3 meses','7 meses','Todo el año'],
+          ans:2,
+          exp:'¡Sí! Hasta 7 meses de sueño. Durante ese tiempo su cuerpo se mantiene solo con la grasa acumulada.'
+        }
+      }
+    ]
+  },
+  arctic: {
+    name:'', color:'#0277bd', lightColor:'#E1F5FE',
+    levels:[
+      {
+        num:1, name:'El Hielo Eterno',
+        animal:'🐧', animalName:'Pingüino Emperador', animalFull:'🐧',
+        desc:'El pingüino emperador es el único animal que cría en el invierno antártico a -60°C. El papá carga el huevo sobre sus patas durante 65 días sin comer nada, mientras miles de pingüinos se abrazan para darse calor.',
+        plastic:'Los microplásticos han llegado hasta la nieve del Ártico. Los pingüinos los ingieren al comer peces contaminados.',
+        mission:'Conoce al pingüino más valiente del planeta y supera el nivel.',
+        reward:'🐧 ¡Pingüino Emperador desbloqueado para tu santuario!',
+        quiz:{
+          q:'¿Cuántos días incuba el pingüino papá el huevo sin comer?',
+          emoji:'🐧',
+          opts:['15 días','30 días','65 días','90 días'],
+          ans:2,
+          exp:'¡65 días! El papá pingüino es el padre más dedicado del reino animal. ¡Sin comer ni un bocado!'
+        }
+      },
+      {
+        num:2, name:'Las Aguas Heladas',
+        animal:'🦭', animalName:'Foca Leopardo', animalFull:'🦭',
+        desc:'La foca leopardo es la depredadora más feroz de la Antártida. Puede alcanzar 40 km/h en el agua. Su nombre viene de sus manchas negras. ¡Es la única foca que activamente caza pingüinos!',
+        plastic:'Las focas respiran en agujeros del hielo donde se acumulan partículas de microplástico flotando. Cada respiración puede ingerir plástico.',
+        mission:'Descubre a la feroz foca leopardo y responde correctamente.',
+        reward:'🦭 ¡Foca Leopardo desbloqueada para tu santuario!',
+        quiz:{
+          q:'¿Por qué se llama "leopardo" la foca leopardo?',
+          emoji:'🦭',
+          opts:['Por su velocidad','Por sus manchas negras','Por ser feroz','Por su tamaño'],
+          ans:1,
+          exp:'¡Por sus manchas negras, igual que el leopardo! También comparten la ferocidad como cazadoras.'
+        }
+      },
+      {
+        num:3, name:'El Océano Polar',
+        animal:'🐻‍❄️', animalName:'Oso Polar', animalFull:'🐻‍❄️',
+        desc:'El oso polar tiene pelo transparente, no blanco. Cada pelo conduce la luz solar hacia su piel negra para absorber calor. ¡Es el mayor carnívoro terrestre! Puede nadar más de 100 km sin descansar.',
+        plastic:'El deshielo por el cambio climático (acelerado por el plástico que contamina) destruye el hábitat del oso polar. Se estima que podrían extinguirse antes del 2100.',
+        mission:'¡Salva al oso polar! Aprende sobre él y completa el reto.',
+        reward:'🐻‍❄️ ¡Oso Polar desbloqueado para tu santuario!',
+        quiz:{
+          q:'¿De qué color es el pelo del oso polar en realidad?',
+          emoji:'🐻‍❄️',
+          opts:['Blanco','Amarillo','Transparente','Gris'],
+          ans:2,
+          exp:'¡Correcto! El pelo del oso polar ES transparente. Parece blanco porque refleja la luz. ¡La naturaleza es increíble!'
+        }
+      }
+    ]
+  }
+};
+
+// ════════════════════════════════════════
+// STATE
+// ════════════════════════════════════════
+let STATE = {
+  stars:0,
+  completed:{},   // "ocean_0", "forest_1", etc.
+  collected:{},   // same keys
+};
+try{const s=JSON.parse(localStorage.getItem('kideco2'));if(s)STATE={...STATE,...s};}catch(e){}
+function save(){try{localStorage.setItem('kideco2',JSON.stringify(STATE));}catch(e){}}
+
+let currentEco=null;
+let quizAnswered=false;
+
+// ════════════════════════════════════════
+// NAVIGATION
+// ════════════════════════════════════════
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('s-'+id).classList.add('active');
+}
+function showNav(name){
+  showScreen(name);
+  refreshUI();
+}
+function goHome(){showNav('home');}
+
+function startGame(){
+  showScreen('home');
+  refreshUI();
+}
+
+// ════════════════════════════════════════
+// REFRESH UI
+// ════════════════════════════════════════
+function refreshUI(){
+  document.getElementById('star-count').textContent=STATE.stars;
+  try{document.getElementById('lv-stars').textContent=STATE.stars;}catch(e){}
+  try{document.getElementById('sanc-stars').textContent=STATE.stars;}catch(e){}
+
+  // home eco progress
+  ['ocean','forest','arctic'].forEach(eco=>{
+    const done=Object.keys(STATE.completed).filter(k=>k.startsWith(eco+'_')).length;
+    const el=document.getElementById('prog-'+eco);
+    if(el)el.textContent=done+'/3';
+  });
+
+  renderSanctuary();
+  renderAccount();
+}
+
+// ════════════════════════════════════════
+// LEVELS PATH
+// ════════════════════════════════════════
+function openLevels(ecoId){
+  currentEco=ecoId;
+  const eco=ECOSYSTEMS[ecoId];
+  document.getElementById('levels-title').textContent=eco.name;
+  document.getElementById('lv-stars').textContent=STATE.stars;
+  renderPath(ecoId);
+  showScreen('levels');
+}
+
+function renderPath(ecoId){
+  const eco=ECOSYSTEMS[ecoId];
+  const body=document.getElementById('levels-body');
+  body.innerHTML='';
+
+  const title=document.createElement('div');
+  title.className='eco-section-title';
+  title.textContent=eco.name+' — Camino de niveles';
+  body.appendChild(title);
+
+  const path=document.createElement('div');
+  path.className='path-container';
+
+  eco.levels.forEach((lv,i)=>{
+    const key=ecoId+'_'+i;
+    const done=STATE.completed[key];
+    const prevDone=i===0||STATE.completed[ecoId+'_'+(i-1)];
+    const isCurrent=!done&&prevDone;
+    const isLocked=!done&&!prevDone;
+
+    // connector before (except first)
+    if(i>0){
+      const conn=document.createElement('div');
+      conn.className='path-connector';
+      conn.style.marginLeft=(i%2===0)?'0':'0';
+      // alternate left/right
+      if(i%2===1) conn.style.marginLeft='-90px';
+      else conn.style.marginLeft='90px';
+      path.appendChild(conn);
+    }
+
+    const seg=document.createElement('div');
+    seg.className='path-segment';
+    // alternate alignment
+    if(i%2===0) seg.style.alignItems='flex-start';
+    else seg.style.alignItems='flex-end';
+
+    const node=document.createElement('div');
+    node.className='path-node '+(done?'unlocked':(isCurrent?'current':'locked'));
+    node.innerHTML=`
+      <span class="path-node-emoji">${done?lv.animal:(isCurrent?lv.animal:'🔒')}</span>
+      <span class="path-node-num">${eco.name.split(' ')[0]} Niv.${lv.num}</span>
+      <span class="path-node-stars">${done?'⭐⭐⭐':(isCurrent?'▶':'🔒')}</span>
+    `;
+    if(!isLocked){
+      node.onclick=()=>openLevelModal(ecoId,i);
+    } else {
+      node.onclick=()=>showToast('¡Completa el nivel anterior primero!');
+    }
+
+    const lbl=document.createElement('div');
+    lbl.className='path-label';
+    lbl.textContent=lv.name;
+
+    seg.appendChild(node);
+    seg.appendChild(lbl);
+    path.appendChild(seg);
+  });
+
+  body.appendChild(path);
+
+  // Microplastics info card
+  const info=document.createElement('div');
+  info.style.cssText='background:white;border-radius:18px;padding:16px;margin:20px 4px 0;box-shadow:0 3px 10px rgba(0,0,0,0.1);border-left:5px solid #E53935;';
+  info.innerHTML=`
+    <div style="font-family:'Baloo 2',cursive;font-size:15px;color:#C62828;margin-bottom:6px;">⚠️ Microplásticos en este ecosistema</div>
+    <p style="font-size:13px;color:#666;line-height:1.6;">Los microplásticos son fragmentos de plástico menores a 5mm que contaminan este ecosistema. Al completar los niveles aprenderás cómo afectan a cada animal y qué puedes hacer para ayudar.</p>
+  `;
+  body.appendChild(info);
+}
+
+// ════════════════════════════════════════
+// LEVEL MODAL
+// ════════════════════════════════════════
+function openLevelModal(ecoId,lvIdx){
+  const eco=ECOSYSTEMS[ecoId];
+  const lv=eco.levels[lvIdx];
+  const key=ecoId+'_'+lvIdx;
+  const done=STATE.completed[key];
+  quizAnswered=false;
+
+  const content=document.getElementById('modal-content');
+  content.innerHTML=`
+    <div style="text-align:center;margin-bottom:10px;">
+      <span style="font-size:80px;display:block;margin-bottom:6px;animation:popIn 0.4s ease;">${lv.animalFull}</span>
+      <div style="font-family:'Baloo 2',cursive;font-size:22px;color:var(--text);">${lv.animalName}</div>
+      <div class="modal-level-badge">Nivel ${lv.num} — ${lv.name}</div>
+    </div>
+
+    <div class="modal-mission">
+      <h4>🎯 Misión:</h4>
+      <p>${lv.mission}</p>
+    </div>
+
+    <p class="modal-desc">${lv.desc}</p>
+
+    <div class="modal-plastic">
+      <h4>⚠️ Amenaza microplásticos:</h4>
+      <p>${lv.plastic}</p>
+    </div>
+
+    <div class="modal-reward">
+      <span class="reward-animal">${lv.animalFull}</span>
+      <div class="modal-reward-text">
+        <h4>🏆 Recompensa:</h4>
+        <p>${lv.reward}</p>
+      </div>
+    </div>
+
+    ${done ? `
+      <div style="background:#E8F5E9;border-radius:14px;padding:14px;text-align:center;margin-bottom:10px;">
+        <div style="font-size:32px;margin-bottom:6px;">✅</div>
+        <div style="font-family:'Baloo 2',cursive;font-size:16px;color:var(--green-dark);">¡Nivel completado!</div>
+        <div style="font-size:13px;color:#888;margin-top:4px;">Ya tienes a ${lv.animalName} en tu santuario</div>
+      </div>
+      <button class="start-btn" onclick="closeModal()">¡Ver mi santuario! 🏡</button>
+    ` : `
+      <div class="modal-quiz-container" id="quiz-${ecoId}-${lvIdx}">
+        <div class="quiz-q">❓ ${lv.quiz.q}</div>
+        <div class="quiz-sub">Responde correctamente para desbloquear a ${lv.animalName}</div>
+        <div class="quiz-opts" id="qopts-${ecoId}-${lvIdx}">
+          ${lv.quiz.opts.map((o,i)=>`
+            <button class="qopt" onclick="answerQuiz('${ecoId}',${lvIdx},${i})">${o}</button>
+          `).join('')}
+        </div>
+        <div class="quiz-result-box" id="qres-${ecoId}-${lvIdx}">
+          <span class="qr-icon" id="qri-${ecoId}-${lvIdx}"></span>
+          <div class="qr-title" id="qrt-${ecoId}-${lvIdx}"></div>
+          <div class="qr-desc" id="qrd-${ecoId}-${lvIdx}"></div>
+          <button class="start-btn yellow" id="qnxt-${ecoId}-${lvIdx}" onclick="completeLevel('${ecoId}',${lvIdx})" style="display:none;">
+            ¡Recibir recompensa! 🎁
+          </button>
+          <button class="start-btn" id="qretry-${ecoId}-${lvIdx}" onclick="retryQuiz('${ecoId}',${lvIdx})" style="display:none;">
+            Intentar de nuevo 🔄
+          </button>
+        </div>
+      </div>
+    `}
+  `;
+
+  document.getElementById('modal').classList.add('open');
+}
+
+function answerQuiz(ecoId,lvIdx,chosen){
+  if(quizAnswered) return;
+  quizAnswered=true;
+  const lv=ECOSYSTEMS[ecoId].levels[lvIdx];
+  const opts=document.querySelectorAll(`#qopts-${ecoId}-${lvIdx} .qopt`);
+  const resBox=document.getElementById(`qres-${ecoId}-${lvIdx}`);
+  const icon=document.getElementById(`qri-${ecoId}-${lvIdx}`);
+  const title=document.getElementById(`qrt-${ecoId}-${lvIdx}`);
+  const desc=document.getElementById(`qrd-${ecoId}-${lvIdx}`);
+  const nxt=document.getElementById(`qnxt-${ecoId}-${lvIdx}`);
+  const retry=document.getElementById(`qretry-${ecoId}-${lvIdx}`);
+
+  opts[lv.quiz.ans].classList.add('correct');
+  if(chosen!==lv.quiz.ans){
+    opts[chosen].classList.add('wrong');
+    icon.textContent='😅';
+    title.textContent='¡Casi! Inténtalo de nuevo';
+    desc.textContent='La respuesta correcta es: '+lv.quiz.opts[lv.quiz.ans];
+    retry.style.display='block';
+  } else {
+    icon.textContent='🎉';
+    title.textContent='¡Correcto! ¡Eres increíble!';
+    desc.textContent=lv.quiz.exp;
+    nxt.style.display='block';
+  }
+  resBox.classList.add('show');
+  setTimeout(()=>document.getElementById('modal-card').scrollTo({top:9999,behavior:'smooth'}),100);
+}
+
+function retryQuiz(ecoId,lvIdx){
+  quizAnswered=false;
+  openLevelModal(ecoId,lvIdx);
+}
+
+function completeLevel(ecoId,lvIdx){
+  const lv=ECOSYSTEMS[ecoId].levels[lvIdx];
+  const key=ecoId+'_'+lvIdx;
+  STATE.completed[key]=true;
+  STATE.collected[key]=true;
+  STATE.stars+=30;
+  save();
+  closeModal();
+
+  // re-render path
+  renderPath(ecoId);
+  refreshUI();
+
+  // celebration
+  showCelebration(lv.animalFull, lv.animalName, ecoId, lvIdx);
+}
+
+function closeModal(){
+  document.getElementById('modal').classList.remove('open');
+}
+function closeModalOutside(e){
+  if(e.target===document.getElementById('modal')) closeModal();
+}
+
+// ════════════════════════════════════════
+// CELEBRATION
+// ════════════════════════════════════════
+function showCelebration(emoji, name, ecoId, lvIdx){
+  document.getElementById('celeb-animal').textContent=emoji;
+  document.getElementById('celeb-title').textContent='¡'+name+' se unió a tu santuario!';
+  document.getElementById('celeb-sub').textContent='Has ganado 30 ⭐ y desbloqueado un nuevo animal. ¡Sigue aprendiendo para salvar más especies!';
+  document.getElementById('celeb-stars').textContent='⭐⭐⭐';
+  document.getElementById('celebration').classList.add('show');
+  spawnConfetti();
+}
+function closeCelebration(){
+  document.getElementById('celebration').classList.remove('show');
+}
+function spawnConfetti(){
+  const colors=['#F9D923','#4CAF50','#1565C0','#E53935','#FF9800','#9C27B0'];
+  const container=document.querySelector('.phone-shell');
+  for(let i=0;i<30;i++){
+    const p=document.createElement('div');
+    p.className='confetti-piece';
+    p.style.cssText=`
+      left:${Math.random()*100}%;
+      top:-20px;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      animation-delay:${Math.random()*0.8}s;
+      animation-duration:${1.2+Math.random()*0.8}s;
+      transform:rotate(${Math.random()*360}deg);
+      border-radius:${Math.random()>0.5?'50%':'2px'};
+    `;
+    container.appendChild(p);
+    setTimeout(()=>p.remove(),2500);
+  }
+}
+
+// ════════════════════════════════════════
+// SANCTUARY
+// ════════════════════════════════════════
+function renderSanctuary(){
+  const shelfRow=document.getElementById('shelf-row');
+  const shelfAll=document.getElementById('shelf-all');
+  if(!shelfRow||!shelfAll) return;
+
+  shelfRow.innerHTML='';
+  shelfAll.innerHTML='';
+
+  const allAnimals=[];
+  Object.keys(ECOSYSTEMS).forEach(ecoId=>{
+    ECOSYSTEMS[ecoId].levels.forEach((lv,i)=>{
+      allAnimals.push({ecoId,i,lv});
+    });
+  });
+
+  // shelf row (unlocked only)
+  const unlocked=allAnimals.filter(a=>STATE.collected[a.ecoId+'_'+a.i]);
+  if(unlocked.length===0){
+    shelfRow.innerHTML='<div style="color:rgba(255,255,255,0.7);font-size:13px;padding:10px;">¡Completa niveles para desbloquear animales!</div>';
+  } else {
+    unlocked.forEach(({lv,ecoId,i})=>{
+      const tile=document.createElement('div');
+      tile.className='shelf-animal';
+      tile.innerHTML=`<span class="sa-emoji">${lv.animalFull}</span><span class="sa-name">${lv.animalName}</span>`;
+      tile.onclick=()=>showToast('¡'+lv.animalName+' está en tu santuario! 🏡');
+      shelfRow.appendChild(tile);
+    });
+  }
+
+  // all animals grid
+  allAnimals.forEach(({ecoId,i,lv})=>{
+    const key=ecoId+'_'+i;
+    const done=STATE.collected[key];
+    const tile=document.createElement('div');
+    tile.className='all-animal '+(done?'unlocked':'locked');
+    tile.innerHTML=`<span class="aa-emoji">${done?lv.animalFull:'🔒'}</span><div class="aa-name">${done?lv.animalName:'???'}</div><div class="aa-eco">${ECOSYSTEMS[ecoId].name}</div>`;
+    if(done) tile.onclick=()=>showAnimalDetail(ecoId,i);
+    shelfAll.appendChild(tile);
+  });
+}
+
+function showAnimalDetail(ecoId,lvIdx){
+  openLevelModal(ecoId,lvIdx);
+}
+
+// ════════════════════════════════════════
+// ACCOUNT
+// ════════════════════════════════════════
+function renderAccount(){
+  const allAnimals=[];
+  Object.keys(ECOSYSTEMS).forEach(ecoId=>{
+    ECOSYSTEMS[ecoId].levels.forEach((lv,i)=>allAnimals.push({ecoId,i,lv}));
+  });
+  const unlockedCount=allAnimals.filter(a=>STATE.collected[a.ecoId+'_'+a.i]).length;
+  const completedLevels=Object.keys(STATE.completed).length;
+  const ecosDone=[...new Set(Object.keys(STATE.completed).map(k=>k.split('_')[0]))].length;
+
+  const acctEco=document.getElementById('acct-eco');
+  const acctAnimals=document.getElementById('acct-animals');
+  const acctLevels=document.getElementById('acct-levels');
+  const acctStars=document.getElementById('acct-stars');
+  if(acctEco) acctEco.textContent=ecosDone;
+  if(acctAnimals) acctAnimals.textContent=unlockedCount;
+  if(acctLevels) acctLevels.textContent=completedLevels;
+  if(acctStars) acctStars.textContent=STATE.stars;
+
+  const shelf=document.getElementById('acct-shelf');
+  if(!shelf) return;
+  shelf.innerHTML='';
+  allAnimals.forEach(({ecoId,i,lv})=>{
+    const done=STATE.collected[ecoId+'_'+i];
+    const tile=document.createElement('div');
+    tile.className='acct-shelf-tile'+(done?'':' locked');
+    tile.innerHTML=`<span class="ast-emoji">${done?lv.animalFull:'🔒'}</span><span class="ast-name">${done?lv.animalName:'???'}</span>`;
+    shelf.appendChild(tile);
+  });
+}
+
+// ════════════════════════════════════════
+// TOAST
+// ════════════════════════════════════════
+function showToast(msg,red=false){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.style.background=red?'#B71C1C':'var(--green-dark)';
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+// ════════════════════════════════════════
+// RESET
+// ════════════════════════════════════════
+function resetGame(){
+  STATE={stars:0,completed:{},collected:{}};
+  save();
+  showToast('Progreso reiniciado');
+  refreshUI();
+}
+
+// ════════════════════════════════════════
+// INIT
+// ════════════════════════════════════════
+refreshUI();
+</script>
+</div><!-- /app -->
+</div><!-- /phone-shell -->
+</body>
+</html>

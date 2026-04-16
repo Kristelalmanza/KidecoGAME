@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KidEco — Login</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #b0d8e0; display: flex; align-items: center; justify-content: center; min-height: 100vh; font-family: Arial Rounded MT Bold, Arial, sans-serif; }
+    .screen { width: 360px; min-height: 680px; border-radius: 32px; background: #d6eef5; position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; padding: 0 32px 60px; }
+
+    /* Hojas */
+    .hojas {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 2;
+      pointer-events: none;
+      animation: viento 4s ease-in-out infinite;
+      transform-origin: center;
+    }
+    .hojas img {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      left: 25px;
+      object-fit: contain;
+      object-position: center;
+    }
+    @keyframes viento {
+      0%,100% { transform: rotate(0deg);    }
+      25%      { transform: rotate(1.5deg); }
+      75%      { transform: rotate(-1deg);  }
+    }
+
+    .branch-wrap { position: absolute; top: 100px; right: -10px; display: flex; flex-direction: column; align-items: flex-end; z-index: 8; }
+    .branch { width: 110px; height: 18px; background: #a0622a; border-radius: 12px 4px 4px 12px; box-shadow: 0 3px 0 #7a4a1e; position: relative; }
+    .monkey { font-size: 56px; position: absolute; top: 5px; right: 0px; animation: swing 5s ease-in-out infinite; transform-origin: top center; }
+    @keyframes swing { 0%,100%{transform:rotate(-10deg)} 50%{transform:rotate(5deg)} }
+    .branch-left { position: absolute; bottom: 130px; left: -20px; width: 100px; height: 16px; background: #a0622a; border-radius: 4px 12px 12px 4px; box-shadow: 0 3px 0 #7a4a1e; z-index: 8; }
+    .bags { position: absolute; bottom: 148px; left: 8px; display: flex; gap: 6px; z-index: 8; }
+    .bag { font-size: 26px; animation: dangle 3s ease-in-out infinite; }
+    .bag:nth-child(2) { animation-delay: 0.4s; }
+    @keyframes dangle { 0%,100%{transform:rotate(-5deg)} 50%{transform:rotate(5deg)} }
+
+    .logo-wrap { margin-top: 36px; margin-left: -200px; width: 130px; height: 130px; border-radius: 50%; position: relative; z-index: 10; }
+    .form { width: 100%; margin-top: 36px; z-index: 10; position: relative; }
+    .field-label { font-size: 18px; font-weight: 900; color: #2a2a2a; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; display: block; }
+    .field-input { width: 100%; height: 52px; background: #f5d020; border: none; border-radius: 50px; padding: 0 24px; font-size: 18px; color: #5c3400; outline: none; font-family: Arial Rounded MT Bold, Arial, sans-serif; box-shadow: 0 4px 0 #c8a200; margin-bottom: 24px; }
+    .field-input:focus { background: #ffe84a; box-shadow: 0 4px 0 #c8a200, 0 0 0 3px rgba(248,210,0,0.4); }
+    .field-input::placeholder { color: #b8860b; opacity: 0.6; }
+    .login-btn { width: 100%; height: 56px; background: linear-gradient(180deg, #5dd45d 0%, #28a428 100%); border: 3px solid #1a7a1a; border-radius: 50px; font-size: 24px; font-weight: 900; color: #fff; letter-spacing: 3px; text-transform: uppercase; cursor: pointer; box-shadow: 0 6px 0 #156315, 0 8px 16px rgba(0,0,0,0.2); transition: transform 0.1s, box-shadow 0.1s; font-family: Arial Rounded MT Bold, Arial, sans-serif; margin-top: 8px; }
+    .login-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #156315; }
+    .back-btn { margin-top: 16px; background: transparent; border: none; color: #555; font-size: 14px; cursor: pointer; text-decoration: underline; font-family: Arial Rounded MT Bold, Arial, sans-serif; }
+    .msg { margin-top: 16px; font-size: 14px; color: #c0392b; text-align: center; min-height: 20px; font-weight: 500; }
+  </style>
+</head>
+<body>
+  <div class="screen">
+
+    <!-- Hojas — un solo elemento con animación de viento -->
+    <div class="hojas">
+      <img src="../resources/hojas.png" alt="">
+    </div>
+
+    <div class="branch-wrap">
+      <div class="branch"></div>
+      <div class="monkey">
+        <img src="/resources/Monito.png" alt=""; width=120% height="120%">
+      </div>
+    </div>
+
+    <div class="logo-wrap">
+      <img src="/resources/logo.png" alt="">
+    </div>
+
+    <div class="form">
+      <label class="field-label">User</label>
+      <input class="field-input" id="user-input" type="text" placeholder="Tu nombre..." />
+      <label class="field-label">Password</label>
+      <input class="field-input" id="pass-input" type="password" placeholder="••••••" />
+      <button class="login-btn" onclick="handleLogin()">LOGIN</button>
+      <div class="msg" id="msg"></div>
+      <button class="back-btn" onclick="window.location.href='index.html'" >
+        <img src="" alt="">
+      </button>
+    </div>
+  <script>
+    function handleLogin() {
+      const user = document.getElementById('user-input').value.trim();
+      const pass = document.getElementById('pass-input').value.trim();
+      const msg  = document.getElementById('msg');
+      if (!user || !pass) {
+        msg.style.color = '#c0392b';
+        msg.textContent = '¡Completa los dos campos para continuar!';
+        return;
+      }
+      msg.style.color = '#1a7a1a';
+      msg.textContent = '¡Bienvenido a KidEco, ' + user + '! 🌱';
+      window.location.href = 'Game.html';
+    }
+  </script>
+</body>
+</html>
